@@ -1,0 +1,58 @@
+{% extends 'resources/base.html' %}
+{% block title %}Home{% endblock %}
+
+{% block content %}
+<div class="jumbotron text-center bg-primary text-white mt-4">
+    <h1 class="display-4 font-weight-bold">Welcome to Community Health and Resource Management App!</h1>
+    <p class="lead mt-3">Find local clinics, blood donors, pharmacies, and emergency services in one platform.</p>
+    <a href="/contact/" class="btn btn-light btn-lg mt-3">Contact Us</a>
+</div>
+
+<div class="row mt-5">
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <span class="display-4 text-info mb-3"><i class="fas fa-hospital"></i></span>
+                <h5 class="card-title">Clinics</h5>
+                <p class="card-text">Browse and discover health clinics in your community.</p>
+                <a href="/clinics-page/" class="btn btn-outline-primary">View Clinics</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <span class="display-4 text-danger mb-3"><i class="fas fa-tint"></i></span>
+                <h5 class="card-title">Blood Donors</h5>
+                <p class="card-text">Find and register as a blood donor to help save lives.</p>
+                <a href="/blood-donors-page/" class="btn btn-outline-danger">Blood Donors</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <span class="display-4 text-success mb-3"><i class="fas fa-prescription-bottle-alt"></i></span>
+                <h5 class="card-title">Pharmacies</h5>
+                <p class="card-text">Locate nearby pharmacies for medication and advice.</p>
+                <a href="/pharmacies-page/" class="btn btn-outline-success">Pharmacies</a>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card h-100 shadow-sm text-center">
+            <div class="card-body">
+                <span class="display-4 text-warning mb-3"><i class="fas fa-ambulance"></i></span>
+                <h5 class="card-title">Ambulances</h5>
+                <p class="card-text">Find emergency ambulance services quickly.</p>
+                <a href="/ambulances-page/" class="btn btn-outline-warning">Ambulances</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_head %}
+<!-- Font Awesome for icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'resources/base.html' %}
+{% block title %}Blood Donors{% endblock %}
+{% block content %}
+<h2 class="mb-4">Blood Donors</h2>
+<p>This page will list all available blood donors and allow users to register as donors.</p>
+<table class="table table-striped">
+    <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Blood Group</th>
+            <th>Contact Number</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody id="donors-table-body">
+        <!-- Data from API goes here -->
+    </tbody>
+</table>
+
+<script>
+// Fetch blood donors data and populate table
+fetch('/api/blood-donors/')
+    .then(response => response.json())
+    .then(data => {
+        const tbody = document.getElementById('donors-table-body');
+        tbody.innerHTML = ""; // Clear old rows if any
+        data.forEach(donor => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${donor.name}</td>
+                <td>${donor.blood_group}</td>
+                <td>${donor.contact_number}</td>
+                <td>${donor.available ? 'Available' : 'Unavailable'}</td>
+            `;
+            tbody.appendChild(row);
+        });
+    })
+    .catch(error => console.error('Error fetching donors:', error));
+</script>
+{% endblock %}

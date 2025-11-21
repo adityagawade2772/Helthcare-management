@@ -1,0 +1,46 @@
+{% extends 'resources/base.html' %}
+
+{% block title %}Clinics Available{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2 class="mb-4">Clinics Available</h2>
+    <table class="table table-bordered table-hover">
+        <thead class="thead-dark">
+            <tr>
+                <th>Name</th>
+                <th>Address</th>
+                <th>Contact Number</th>
+            </tr>
+        </thead>
+        <tbody id="clinic-table-body">
+            <!-- Data will be populated here -->
+        </tbody>
+    </table>
+    <div id="no-clinics" style="display: none;" class="alert alert-info">No clinics data available.</div>
+</div>
+
+<script>
+    // Fetch clinics data from API and populate table
+    fetch('/api/clinics/')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.getElementById('clinic-table-body');
+            const noClinics = document.getElementById('no-clinics');
+            if (data.length === 0) {
+                noClinics.style.display = 'block';
+                return;
+            }
+            data.forEach(clinic => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${clinic.name}</td>
+                    <td>${clinic.address}</td>
+                    <td>${clinic.contact_number}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => console.error('Error fetching clinics:', error));
+</script>
+{% endblock %}

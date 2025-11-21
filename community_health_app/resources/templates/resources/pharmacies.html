@@ -1,0 +1,34 @@
+{% extends 'resources/base.html' %}
+{% block title %}Pharmacies Available{% endblock %}
+{% block content %}
+<h2 class="mb-4">Pharmacies</h2>
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Contact Number</th>
+        </tr>
+    </thead>
+    <tbody id="pharmacy-table-body"></tbody>
+</table>
+<script>
+    fetch('/api/pharmacies/')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.getElementById('pharmacy-table-body');
+            tbody.innerHTML = "";
+            data.forEach(pharmacy => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${pharmacy.name}</td>
+                    <td>${pharmacy.address}</td>
+                    <td>${pharmacy.contact_number}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => console.error('Error fetching pharmacies:', error));
+</script>
+{% endblock %}
+

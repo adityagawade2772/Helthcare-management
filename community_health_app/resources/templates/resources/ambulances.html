@@ -1,0 +1,33 @@
+{% extends 'resources/base.html' %}
+{% block title %}Ambulances Available{% endblock %}
+{% block content %}
+<h2 class="mb-4">Ambulance Services</h2>
+<table class="table table-bordered table-hover">
+    <thead class="thead-dark">
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Contact Number</th>
+        </tr>
+    </thead>
+    <tbody id="ambulance-table-body"></tbody>
+</table>
+<script>
+    fetch('/api/ambulances/')
+        .then(response => response.json())
+        .then(data => {
+            const tbody = document.getElementById('ambulance-table-body');
+            tbody.innerHTML = "";
+            data.forEach(service => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${service.name}</td>
+                    <td>${service.address}</td>
+                    <td>${service.contact_number}</td>
+                `;
+                tbody.appendChild(row);
+            });
+        })
+        .catch(error => console.error('Error fetching ambulances:', error));
+</script>
+{% endblock %}

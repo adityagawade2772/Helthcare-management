@@ -1,0 +1,46 @@
+{% extends 'resources/base.html' %}
+{% block title %}Contact Us{% endblock %}
+{% block extra_head %}
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+{% endblock %}
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-6">
+        <div class="card mt-5 shadow">
+            <div class="card-header bg-primary text-white">
+                <h3 class="mb-0"><i class="fas fa-envelope"></i> Get in Touch</h3>
+            </div>
+            <div class="card-body">
+                <p>If you have any questions or need help, contact us using the information below or send a quick message. <br>
+                We respond within 24 hours!</p>
+                <ul class="list-unstyled mb-4">
+                    <li><i class="fas fa-envelope text-primary"></i> <strong>Email:</strong> <a href="mailto:support@communityhealthapp.com">support@communityhealthapp.com</a></li>
+                    <li><i class="fas fa-phone-alt text-primary"></i> <strong>Phone:</strong> <a href="tel:+911234567890">+91-1234567890</a></li>
+                    <li><i class="fab fa-whatsapp text-success"></i> <strong>WhatsApp:</strong> <a href="https://wa.me/911234567890" target="_blank">+91-1234567890</a></li>
+                </ul>
+                <hr>
+                <form>
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Name</label>
+                        <input type="text" class="form-control" id="name" placeholder="Enter your name" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-at"></i> Email</label>
+                        <input type="email" class="form-control" id="email" placeholder="Enter your email" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="message"><i class="fas fa-comment-dots"></i> Message</label>
+                        <textarea class="form-control" id="message" rows="3" placeholder="Type your message..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                </form>
+            </div>
+        </div>
+        <div class="text-center text-muted mt-3">
+            <small>
+                &copy; {{ year|default:"2025" }} Community Health App. All rights reserved.
+            </small>
+        </div>
+    </div>
+</div>
+{% endblock %}
